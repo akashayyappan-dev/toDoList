@@ -1,0 +1,26 @@
+.ListRow{
+    background-color: wheat;
+    display: flex;
+    padding: 10px;
+    align-items: center;
+    border-radius: 3px;
+}
+.ListRow p{
+    flex: 1;
+    margin-right: 10px;
+}
+.ListRow .icons{
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+.ListRow .icons button{
+    padding: 5px;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.ListRow .icons button:nth-child(1){
+    background-color: #0f0;
+}
