@@ -1,16 +1,18 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faPen , faTrash } from '@fortawesome/free-solid-svg-icons'
+import {  faTrash } from '@fortawesome/free-solid-svg-icons'
 import './List.css'
 import type React from 'react'
 interface listProp{
     text:string
+    callRemove: (i:number) => void;
+    index:number
 }
-const List : React.FC<listProp>=({text})=>{
+const List : React.FC<listProp>=({text,callRemove,index})=>{
     return (
     <div className='ListRow'>
         <p className='task'>{text}</p>
         <div className="icons">
-            <button className='edit'><FontAwesomeIcon icon={faPen}/></button>   
+            <button className='edit' onClick={()=>{callRemove(index)}}><FontAwesomeIcon icon={faTrash}/></button>   
         </div>
     </div>
     );

@@ -4,6 +4,10 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faPlus } from '@fortawesome/free-solid-svg-icons'
 import { useState } from 'react'
 const ToDo = () => {
+    const removeElement=(index:number) : void =>{
+        const newArr=task.filter((_,i)=>i!=index);
+        setTask([...newArr]);
+    }
     const [data,setData]=useState("");
     const [task,setTask]=useState<string[]>([]);
     const handleClick=() : void=>{
@@ -25,9 +29,7 @@ const ToDo = () => {
             <button className='btnSearch' onClick={()=>{handleClick()}}><FontAwesomeIcon icon={faPlus}/></button>
         </div>
         <div className="list-holder">
-            {task.map(ele=>(
-                <List text={ele}/>
-            ))}
+            {task.map((ele,i)=>(<List text={ele} callRemove={removeElement} index={i}/>))}
         </div>
     </div>
   )
